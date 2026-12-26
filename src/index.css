@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/anton';
+@import '@fontsource/allura';
+@import '@fontsource/league-gothic';
+
+@theme {
+  /* Palette: black, #3e0000, #7c0000 and white. Nothing else. */
+  --color-bg: #000000;
+  --color-bg-alt: #3e0000;       /* alternate sections */
+  --color-surface: #3e0000;
+  --color-surface-2: #3e0000;
+  --color-line: #7c0000;         /* red hairlines */
+  --color-line-hi: rgb(255 255 255 / 0.3); /* outlines on buttons, chips */
+  --color-fg: #ffffff;
+  --color-muted: rgb(255 255 255 / 0.72);  /* 9.5:1 on black, 9.3:1 on #3e0000 */
+  --color-brand: #7c0000;        /* fills, buttons, panels (white text 11:1) */
+  --color-accent: #ffffff;       /* #7c0000 is only 1.9:1 on black, so small "accent" text is white */
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+  --font-script: 'Allura', cursive;
+  --font-giant: 'League Gothic', 'Anton', Impact, sans-serif; /* tall, light condensed: hero word only */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+  ::selection { background: var(--color-brand); color: #fff; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+  b, strong { font-weight: 600; color: var(--color-fg); }
+  button, a { touch-action: manipulation; }
+}
+
+@keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
