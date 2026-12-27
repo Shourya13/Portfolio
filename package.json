@@ -11,9 +11,7 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.0",
-    "@fontsource/allura": "^6.0.0",
     "@fontsource/anton": "^6.0.0",
-    "@fontsource/league-gothic": "^6.0.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",

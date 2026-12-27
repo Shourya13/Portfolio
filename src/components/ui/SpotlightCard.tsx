@@ -2,10 +2,10 @@ import { motion, useMotionTemplate, useMotionValue } from 'motion/react'
 import type { PointerEvent, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-type Props = { children: ReactNode; className?: string }
+type Props = { children: ReactNode; className?: string; glass?: boolean }
 
 /** Card with a cursor-following spotlight and a subtle lift on hover (Aceternity / Magic UI pattern). */
-export function SpotlightCard({ children, className }: Props) {
+export function SpotlightCard({ children, className, glass = false }: Props) {
   const x = useMotionValue(-400)
   const y = useMotionValue(-400)
   const glow = useMotionTemplate`radial-gradient(420px circle at ${x}px ${y}px, rgba(124,0,0,0.55), transparent 62%)`
@@ -22,7 +22,11 @@ export function SpotlightCard({ children, className }: Props) {
       onPointerMove={onMove}
       whileHover={{ y: -4 }}
       transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-      className={cn('group relative overflow-hidden rounded-lg border border-line bg-surface', className)}
+      className={cn(
+        'group relative overflow-hidden',
+        glass ? 'glass glass-rim rounded-3xl' : 'rounded-lg border border-line bg-surface',
+        className,
+      )}
     >
       <motion.div
         aria-hidden

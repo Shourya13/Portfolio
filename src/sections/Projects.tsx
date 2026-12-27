@@ -3,13 +3,17 @@ import { Chip } from '@/components/ui/Chip'
 import { Reveal } from '@/components/ui/Reveal'
 import { RichText } from '@/components/ui/RichText'
 import { SectionHeading } from '@/components/ui/SectionHeading'
+import { GlowOrb } from '@/components/ui/GlowOrb'
 import { SpotlightCard } from '@/components/ui/SpotlightCard'
 import { projects } from '@/data/projects'
 import { cn } from '@/lib/utils'
 
 export function Projects() {
   return (
-    <section id="projects" className="relative z-[1] border-t border-line bg-[radial-gradient(ellipse_80%_40%_at_50%_0%,rgba(62,0,0,0.85),transparent_75%)] py-24 max-md:py-16">
+    <section id="projects" className="relative isolate z-[1] overflow-hidden border-t border-line bg-[radial-gradient(ellipse_80%_40%_at_50%_0%,rgba(62,0,0,0.85),transparent_75%)] py-24 max-md:py-16">
+      <GlowOrb className="-left-24 top-[18%] size-[420px] bg-brand/80" duration={22} />
+      <GlowOrb className="-right-28 top-[44%] size-[480px] bg-brand/70" duration={28} />
+      <GlowOrb className="bottom-[-5rem] left-[36%] size-[360px] bg-bg-alt" duration={26} />
       <Container>
         <SectionHeading>Projects</SectionHeading>
 
@@ -20,7 +24,7 @@ export function Projects() {
               delay={(i % 2) * 0.08}
               className={cn(p.size === 'wide' && 'md:col-span-2')}
             >
-              <SpotlightCard className="h-full border-brand bg-surface p-7 transition-colors duration-300 hover:border-white/40">
+              <SpotlightCard glass className="h-full p-7">
                 <div className="flex h-full flex-col gap-3">
                   <span aria-hidden className="font-display text-4xl leading-none text-accent">
                     {String(i + 1).padStart(2, '0')}
