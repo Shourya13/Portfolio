@@ -87,6 +87,9 @@
   }
 }
 
+/* Soft light sweeping across the hero monogram: crosses in ~4s, rests for the remaining ~10s (flat at both ends, so the loop reset is invisible). */
+@keyframes monogram-sheen { 0% { background-position: 100% 0; } 28% { background-position: 0% 0; } 100% { background-position: 0% 0; } }
+
 @keyframes drift { 50% { transform: translate3d(48px, -36px, 0) scale(1.1); } }
 @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(16px); } }
 
